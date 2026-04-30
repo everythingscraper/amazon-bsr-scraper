@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Amazon BSR Tracker Output",
+    "description": "Amazon BSR and buy-box snapshots per ASIN and marketplace, stored in a named dataset.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "BSR Snapshots",
+            "description": "BSR snapshots stored in the named dataset (default: amazon-bsr-snapshots). Each item contains asin, marketplace, bsr_rank, bsr_category, price, buy_box_winner, buy_box_seller_name, and snapshot_date.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

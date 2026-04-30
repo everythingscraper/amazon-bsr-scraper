@@ -1,0 +1,39 @@
+{
+    "actorSpecification": 1,
+    "name": "amazon-bsr-scraper",
+    "title": "Amazon BSR Scraper",
+    "version": "1.0",
+    "buildTag": "latest",
+    "categories": ["ECOMMERCE", "BUSINESS"],
+    "minMemoryMbytes": 128,
+    "defaultMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./INPUT_SCHEMA.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Amazon BSR snapshots",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["asin", "marketplace", "bsr", "price", "buyBoxWinner", "snapshot_date"]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "asin":          {"label": "ASIN",           "format": "text"},
+                            "marketplace":   {"label": "Marketplace",    "format": "text"},
+                            "bsr":           {"label": "BSR",            "format": "number"},
+                            "price":         {"label": "Price",          "format": "text"},
+                            "buyBoxWinner":  {"label": "Buy Box",        "format": "text"},
+                            "snapshot_date": {"label": "Snapshot Date",  "format": "text"}
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

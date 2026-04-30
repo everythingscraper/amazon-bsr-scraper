@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.env
+storage/
+apify_storage/
+.pytest_cache/
+run_local.py
+input.json

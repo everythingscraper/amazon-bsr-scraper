@@ -1,0 +1,5 @@
+apify>=3.3.3
+curl-cffi>=0.15.0
+beautifulsoup4>=4.14.3
+lxml>=6.1.0
+loguru>=0.7.3

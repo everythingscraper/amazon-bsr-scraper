@@ -1,0 +1,44 @@
+{
+    "schemaVersion": 1,
+    "title": "Amazon BSR Scraper Input",
+    "description": "Tracks Amazon BSR rank, price, Buy Box winner, and offer count for a list of ASINs across one or more Amazon marketplaces. Each ASIN is fetched on every listed marketplace (Cartesian product).",
+    "type": "object",
+    "properties": {
+        "marketplaces": {
+            "title": "Marketplaces",
+            "type": "array",
+            "description": "Amazon marketplace codes to scrape. Each ASIN is fetched on every listed marketplace (Cartesian product). Example: [\"US\", \"UK\"] × 5 ASINs = 10 requests per run.",
+            "editor": "stringList",
+            "default": ["UK"],
+            "prefill": ["UK"],
+            "items": {"type": "string"}
+        },
+        "asins": {
+            "title": "ASINs",
+            "type": "array",
+            "description": "Amazon Standard Identification Numbers (10 alphanumeric chars each) valid in the chosen marketplace. Default prefill is 4 popular books (Atomic Habits, Rich Dad Poor Dad, Sapiens, Deep Work) — books are globally shippable and avoid the 'Currently unavailable' geo-restriction page that strips price/BSR markup. ASINs not in the catalog 404 and are skipped silently.",
+            "editor": "stringList",
+            "prefill": ["0735211299", "1612680194", "0062316095", "1455586692"],
+            "default": ["0735211299", "1612680194", "0062316095", "1455586692"],
+            "items": {"type": "string", "pattern": "^[A-Z0-9]{10}$"}
+        },
+        "maxSnapshots": {
+            "title": "Max Snapshots per Run",
+            "type": "integer",
+            "description": "Upper bound on records pushed per run.",
+            "default": 100,
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Apify Proxy. Residential group is required (per-marketplace country_code is applied automatically from the marketplace registry).",
+            "editor": "proxy",
+            "prefill": {"useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "GB"},
+            "default": {"useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "GB"}
+        }
+    },
+    "required": ["marketplaces", "asins"]
+}
